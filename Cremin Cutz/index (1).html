@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cremin Cutz | Barber — Albuquerque, NM</title>
+<meta name="description" content="Cremin Cutz — barber in Albuquerque, NM. Book haircuts, beard trims, shaves and designs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #F4EFE1;
+    --surface: #FAF7EF;
+    --ink: #2B2117;
+    --ink-soft: #5C5040;
+    --sage: #7C8C5C;
+    --sage-deep: #5E6B45;
+    --line: rgba(43,33,23,0.14);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Tinos',Georgia,serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Tinos',Georgia,serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  img{max-width:100%;display:block;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- focus ---------- */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--sage-deep);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    background:rgba(244,239,225,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px;
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Tinos',Georgia,serif;
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:0.01em;
+  }
+  .nav-brand img{
+    width:34px;height:34px;border-radius:50%;
+  }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-size:0.92rem;
+    font-weight:500;
+    color:var(--ink-soft);
+  }
+  .nav-links a{transition:color .15s ease;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    background:var(--ink);
+    color:var(--cream);
+    padding:10px 20px;
+    border-radius:3px;
+    font-size:0.88rem;
+    font-weight:600;
+    white-space:nowrap;
+    transition:background .15s ease;
+  }
+  .nav-cta:hover{background:var(--sage-deep);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:680px){
+    .nav-links{display:none;}
+    .nav-cta{padding:9px 16px;font-size:0.82rem;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:148px 0 96px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    align-items:center;
+    gap:56px;
+  }
+  .eyebrow{
+    font-size:0.78rem;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;height:1px;
+    background:var(--sage-deep);
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.4rem);
+    line-height:1.02;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--sage-deep);
+  }
+  .hero p{
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    line-height:1.6;
+    max-width:440px;
+    margin-bottom:34px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:15px 28px;
+    border-radius:3px;
+    font-weight:600;
+    font-size:0.95rem;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--cream);
+  }
+  .btn-primary:hover{background:var(--sage-deep); transform:translateY(-1px);}
+  .btn-ghost{
+    border:1.5px solid var(--ink);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{background:var(--ink);color:var(--cream);}
+
+  .hero-mark{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .hero-mark img{
+    width:100%;
+    max-width:380px;
+    filter:drop-shadow(0 18px 36px rgba(43,33,23,0.16));
+  }
+
+  @media (max-width:880px){
+    .hero{padding:120px 0 64px;}
+    .hero-grid{grid-template-columns:1fr;gap:40px;text-align:center;}
+    .eyebrow{justify-content:center;}
+    .hero p{margin:0 auto 30px;}
+    .hero-actions{justify-content:center;}
+    .hero-mark{order:-1;}
+    .hero-mark img{max-width:240px;}
+  }
+
+  /* ---------- divider (signature element) ---------- */
+  .clover-divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:0 auto;
+    width:100%;
+    max-width:1080px;
+    padding:0 28px;
+  }
+  .clover-divider svg{flex-shrink:0;}
+  .clover-divider .line{
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  /* ---------- section shell ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    text-align:center;
+    max-width:560px;
+    margin:0 auto 56px;
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem, 3.4vw, 2.5rem);
+    margin-bottom:14px;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    font-size:1.02rem;
+    line-height:1.6;
+  }
+
+  /* ---------- services (ticket board) ---------- */
+  .ticket{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .ticket-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:24px;
+    padding:24px 32px;
+    border-bottom:1px solid var(--line);
+  }
+  .ticket-row:last-child{border-bottom:none;}
+  .ticket-name{
+    font-family:'Tinos',Georgia,serif;
+    font-weight:600;
+    font-size:1.18rem;
+  }
+  .ticket-desc{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .ticket-leaders{
+    flex:1;
+    border-bottom:1px dotted var(--line);
+    margin:0 18px;
+    transform:translateY(-5px);
+    min-width:24px;
+  }
+  .ticket-price{
+    font-family:'Tinos',Georgia,serif;
+    font-weight:700;
+    font-size:1.18rem;
+    color:var(--sage-deep);
+    white-space:nowrap;
+  }
+
+  @media (max-width:600px){
+    .ticket-row{padding:18px 20px;flex-wrap:wrap;}
+    .ticket-leaders{display:none;}
+    .ticket-name{flex:1;}
+  }
+
+  .services-cta{
+    text-align:center;
+    margin-top:40px;
+  }
+
+  /* ---------- about ---------- */
+  .about{
+    background:var(--ink);
+    color:var(--cream);
+  }
+  .about .wrap{
+    display:grid;
+    grid-template-columns:0.8fr 1.2fr;
+    gap:56px;
+    align-items:center;
+  }
+  .about-badge{
+    display:flex;
+    justify-content:center;
+  }
+  .about-badge img{
+    width:200px;
+    border-radius:50%;
+    border:1px solid rgba(244,239,225,0.18);
+  }
+  .about h2{
+    color:var(--cream);
+    font-size:clamp(1.8rem,3vw,2.3rem);
+    margin-bottom:18px;
+  }
+  .about p{
+    color:rgba(244,239,225,0.78);
+    line-height:1.7;
+    font-size:1.02rem;
+    max-width:520px;
+  }
+  .about p + p{margin-top:14px;}
+
+  @media (max-width:760px){
+    .about .wrap{grid-template-columns:1fr;text-align:center;}
+    .about p{margin-left:auto;margin-right:auto;}
+  }
+
+  /* ---------- find us ---------- */
+  .find{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  .find-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:36px;
+  }
+  .find-card h3{
+    font-size:1.3rem;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .find-card h3 svg{flex-shrink:0;}
+  .find-row{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.95rem;
+  }
+  .find-row:last-child{border-bottom:none;}
+  .find-row span:first-child{color:var(--ink-soft);}
+  .find-row span:last-child{font-weight:600;}
+  .find-link-list{display:flex;flex-direction:column;gap:14px;}
+  .find-link{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 16px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    font-weight:600;
+    font-size:0.95rem;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .find-link:hover{background:var(--cream);border-color:var(--sage-deep);}
+  .find-link svg{flex-shrink:0;color:var(--sage-deep);}
+
+  @media (max-width:760px){
+    .find{grid-template-columns:1fr;}
+  }
+
+  /* ---------- final cta ---------- */
+  .final-cta{
+    text-align:center;
+    padding:96px 0;
+  }
+  .final-cta h2{
+    font-size:clamp(2rem,4vw,2.8rem);
+    margin-bottom:18px;
+  }
+  .final-cta p{
+    color:var(--ink-soft);
+    margin-bottom:36px;
+    font-size:1.05rem;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0;
+  }
+  .footer-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+  }
+  .footer-inner a{font-weight:600;color:var(--ink);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">
+      <img src="logo.jpg" alt="Cremin Cutz logo">
+      Cremin Cutz
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#find">Find Us</a>
+    </div>
+    <a class="nav-cta" href="https://cremincutz.booksy.com/a/" target="_blank" rel="noopener">Book Now</a>
+  </div>
+</nav>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Albuquerque, New Mexico</div>
+        <h1>Sharp lines.<br><em>No shortcuts.</em></h1>
+        <p>Cremin Cutz is a barbershop built on precision fades, clean beardwork, and old-school straight-razor finishes — booked in seconds, done right every time.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://cremincutz.booksy.com/a/" target="_blank" rel="noopener">Book an appointment</a>
+          <a class="btn btn-ghost" href="#services">View services</a>
+        </div>
+      </div>
+      <div class="hero-mark">
+        <img src="logo.jpg" alt="Cremin Cutz badge logo: a shamrock between scissors and a straight razor">
+      </div>
+    </div>
+  </section>
+
+  <div class="clover-divider" aria-hidden="true">
+    <div class="line"></div>
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+      <path d="M13 6.5C13 4.5 14.8 3 16.5 3C18.5 3 20 4.7 20 6.7C20 9 18 10.5 16 10.8C18.2 10.8 20.5 12.3 20.5 14.5C20.5 16.5 18.8 18 16.8 18C14.8 18 13.3 16.5 13 14.5C12.7 16.5 11.2 18 9.2 18C7.2 18 5.5 16.5 5.5 14.5C5.5 12.3 7.8 10.8 10 10.8C8 10.5 6 9 6 6.7C6 4.7 7.5 3 9.5 3C11.2 3 13 4.5 13 6.5Z" stroke="#5E6B45" stroke-width="1.2"/>
+      <path d="M13 14V23" stroke="#5E6B45" stroke-width="1.2"/>
+    </svg>
+    <div class="line"></div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The price board</h2>
+        <p>No hidden fees, no upsells at the chair. Pick what you need.</p>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-row">
+          <div>
+            <div class="ticket-name">Haircut</div>
+            <div class="ticket-desc">Precision cut, tailored to your shape</div>
+          </div>
+          <div class="ticket-leaders"></div>
+          <div class="ticket-price">$30</div>
+        </div>
+        <div class="ticket-row">
+          <div>
+            <div class="ticket-name">Head &amp; Face Shave</div>
+            <div class="ticket-desc">Hot towel, straight razor, smooth finish</div>
+          </div>
+          <div class="ticket-leaders"></div>
+          <div class="ticket-price">$30</div>
+        </div>
+        <div class="ticket-row">
+          <div>
+            <div class="ticket-name">Haircut &amp; Beard</div>
+            <div class="ticket-desc">The full combo — cut and beard shaped together</div>
+          </div>
+          <div class="ticket-leaders"></div>
+          <div class="ticket-price">$40</div>
+        </div>
+        <div class="ticket-row">
+          <div>
+            <div class="ticket-name">Beard Only</div>
+            <div class="ticket-desc">Line-up and shape, no haircut</div>
+          </div>
+          <div class="ticket-leaders"></div>
+          <div class="ticket-price">$15</div>
+        </div>
+        <div class="ticket-row">
+          <div>
+            <div class="ticket-name">Design</div>
+            <div class="ticket-desc">Add a custom line or pattern to any cut</div>
+          </div>
+          <div class="ticket-leaders"></div>
+          <div class="ticket-price">$5</div>
+        </div>
+      </div>
+
+      <div class="services-cta">
+        <a class="btn btn-primary" href="https://cremincutz.booksy.com/a/" target="_blank" rel="noopener">Book an appointment</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="clover-divider" aria-hidden="true">
+    <div class="line"></div>
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+      <path d="M13 6.5C13 4.5 14.8 3 16.5 3C18.5 3 20 4.7 20 6.7C20 9 18 10.5 16 10.8C18.2 10.8 20.5 12.3 20.5 14.5C20.5 16.5 18.8 18 16.8 18C14.8 18 13.3 16.5 13 14.5C12.7 16.5 11.2 18 9.2 18C7.2 18 5.5 16.5 5.5 14.5C5.5 12.3 7.8 10.8 10 10.8C8 10.5 6 9 6 6.7C6 4.7 7.5 3 9.5 3C11.2 3 13 4.5 13 6.5Z" stroke="#5E6B45" stroke-width="1.2"/>
+      <path d="M13 14V23" stroke="#5E6B45" stroke-width="1.2"/>
+    </svg>
+    <div class="line"></div>
+  </div>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="about-badge">
+        <img src="logo.jpg" alt="Cremin Cutz logo">
+      </div>
+      <div>
+        <h2>Built on the basics, done properly</h2>
+        <p>Cremin Cutz is a one-chair shop in Albuquerque focused on doing a small number of things extremely well: fades, beardwork, and razor finishes.</p>
+        <p>Every appointment gets full attention — no double-booking, no rushing. Walk-ins welcome when there's room, but booking ahead guarantees your spot.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="clover-divider" aria-hidden="true">
+    <div class="line"></div>
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+      <path d="M13 6.5C13 4.5 14.8 3 16.5 3C18.5 3 20 4.7 20 6.7C20 9 18 10.5 16 10.8C18.2 10.8 20.5 12.3 20.5 14.5C20.5 16.5 18.8 18 16.8 18C14.8 18 13.3 16.5 13 14.5C12.7 16.5 11.2 18 9.2 18C7.2 18 5.5 16.5 5.5 14.5C5.5 12.3 7.8 10.8 10 10.8C8 10.5 6 9 6 6.7C6 4.7 7.5 3 9.5 3C11.2 3 13 4.5 13 6.5Z" stroke="#5E6B45" stroke-width="1.2"/>
+      <path d="M13 14V23" stroke="#5E6B45" stroke-width="1.2"/>
+    </svg>
+    <div class="line"></div>
+  </div>
+
+  <section id="find">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Find us</h2>
+        <p>Based in Albuquerque, New Mexico. Book online or follow along.</p>
+      </div>
+
+      <div class="find">
+        <div class="find-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2117" stroke-width="1.6"><path d="M12 21s-7-7.5-7-12a7 7 0 1 1 14 0c0 4.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Location
+          </h3>
+          <div class="find-row"><span>City</span><span>Albuquerque, NM</span></div>
+          <div class="find-row"><span>Booking</span><span>Online via Booksy</span></div>
+          <div class="find-row"><span>Walk-ins</span><span>Welcome, space permitting</span></div>
+        </div>
+
+        <div class="find-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2117" stroke-width="1.6"><path d="M4 4h16v16H4z" rx="3"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.8" fill="#2B2117"/></svg>
+            Connect
+          </h3>
+          <div class="find-link-list">
+            <a class="find-link" href="https://cremincutz.booksy.com/a/" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              Book on Booksy
+            </a>
+            <a class="find-link" href="https://instagram.com/cremincutz" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>
+              @cremincutz on Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>Ready for a fresh cut?</h2>
+      <p>Booking takes less than a minute.</p>
+      <a class="btn btn-primary" href="https://cremincutz.booksy.com/a/" target="_blank" rel="noopener">Book an appointment</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>&copy; 2026 Cremin Cutz, Albuquerque NM</span>
+    <a href="https://instagram.com/cremincutz" target="_blank" rel="noopener">@cremincutz</a>
+  </div>
+</footer>
+
+</body>
+</html>
